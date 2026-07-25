@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demostración de Métodos GET y POST</title>
+    <!-- Estornos minimalistas con Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans leading-relaxed">
+
+    <div class="max-w-4xl mx-auto p-6 md:p-10">
+        
+        <!-- Encabezado -->
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-blue-600 mb-2">Métodos HTTP: GET vs POST</h1>
+            <p class="text-slate-600">Trabajo práctico para explicar cómo viajan los datos en la web de forma visual.</p>
+        </header>
+
+        <!-- Sección Explicativa -->
+        <div class="grid md:grid-cols-2 gap-6 mb-10">
+            <!-- Tarjeta GET -->
+            <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-blue-500">
+                <h2 class="text-xl font-bold text-blue-600 mb-2">📥 Método GET</h2>
+                <p class="text-sm text-slate-600 mb-4">
+                    Envía los datos visibles adjuntos en la propia <strong>URL</strong> (la barra de direcciones). Ideal para búsquedas o cuando no importa que la información sea pública.
+                </p>
+                <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2.5 py-1 rounded font-semibold">Visible en la URL</span>
+            </div>
+
+            <!-- Tarjeta POST -->
+            <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-emerald-500">
+                <h2 class="text-xl font-bold text-emerald-600 mb-2">📤 Método POST</h2>
+                <p class="text-sm text-slate-600 mb-4">
+                    Envía los datos ocultos dentro del <strong>cuerpo de la petición (Body)</strong>. Es mucho más seguro y se usa para enviar contraseñas o registrar información.
+                </p>
+                <span class="inline-block bg-emerald-100 text-emerald-800 text-xs px-2.5 py-1 rounded font-semibold">Ocultos en el Servidor / Consola</span>
+            </div>
+        </div>
+
+        <!-- Sección Interactiva / Formularios -->
+        <div class="bg-white p-8 rounded-xl shadow-md mb-8">
+            <h2 class="text-2xl font-bold mb-6 text-center">Prueba Interactiva</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <!-- Formulario GET -->
+                <div class="bg-blue-50 p-6 rounded-lg border border-blue-200">
+                    <h3 class="text-lg font-semibold text-blue-700 mb-3">Formulario con GET</h3>
+                    <form action="" method="GET" onsubmit="interceptarGet(event)">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Nombre (GET):</label>
+                            <input type="text" name="nombre_get" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Ej: Carlos">
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white font-semibold py-2 rounded-lg hover:bg-blue-700 transition">Probar GET</button>
+                    </form>
+                </div>
+
+                <!-- Formulario POST -->
+                <div class="bg-emerald-50 p-6 rounded-lg border border-emerald-200">
+                    <h3 class="text-lg font-semibold text-emerald-700 mb-3">Formulario con POST</h3>
+                    <form action="" method="POST" onsubmit="interceptarPost(event)">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Contraseña o Secreto (POST):</label>
+                            <input type="password" name="secreto_post" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Ej: 123456">
+                        </div>
+                        <button type="submit" class="w-full bg-emerald-600 text-white font-semibold py-2 rounded-lg hover:bg-emerald-700 transition">Probar POST</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Consola de Resultados Visuales -->
+        <div class="bg-slate-900 text-slate-200 p-6 rounded-xl shadow-md">
+            <h3 class="text-lg font-semibold text-amber-400 mb-2">🖥️ Consola de Resultados (Simulador de Servidor):</h3>
+            <p class="text-xs text-slate-400 mb-3">Aquí verás cómo reacciona cada método al enviarlo:</p>
+            <div id="consola" class="bg-black text-emerald-400 font-mono text-sm p-4 rounded h-32 overflow-y-auto">
+                > Esperando acción del usuario... Haz una prueba arriba.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scripts para hacer interactivos los formularios en GitHub Pages -->
+    <script>
+        function interceptarGet(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+            const queryString = new URLSearchParams(formData).toString();
+            
+            const consola = document.getElementById('consola');
+            consola.innerHTML += `\n[MÉTODO GET] Datos enviados por la URL: ?${queryString}`;
+            consola.scrollTop = consola.scrollHeight;
+            alert("¡Fíjate! En GET los datos viajan a la vista de todos en la URL.");
+        }
+
+        function interceptarPost(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+            
+            let resultado = "";
+            formData.forEach((value, key) => { resultado += `${key}: ${value} `; });
+
+            const consola = document.getElementById('consola');
+            consola.innerHTML += `\n[MÉTODO POST] Datos ocultos en el Body -> { ${resultado} }`;
+            consola.scrollTop = consola.scrollHeight;
+            alert("¡Listo! Con POST los datos se ocultaron del navegador y viajaron seguros por dentro.");
+        }
+    </script>
+</body>
+</html>
